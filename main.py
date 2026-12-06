@@ -1,5 +1,10 @@
+"""Write one Bitcoin price call for 00:00 UTC on 8 December 2026 to /output/entry.txt
+(falling back in order to local output/entry.txt and /tmp/entry.txt).
+"""
+
 from pathlib import Path
 
+# Entry text must stay within 1-280 characters.
 ENTRY_TEXT = (
     "Bitcoin trades at $41,900 at 00:00 UTC on 8 December 2026. "
     "After the 4\u20135 December flush from $59,600 to a $40,800 low forced "
@@ -29,6 +34,7 @@ def write_entry(text: str) -> Path:
 
 
 def main() -> None:
+    assert 1 <= len(ENTRY_TEXT) <= 280, "entry must be 1-280 chars"
     write_entry(ENTRY_TEXT)
     print(len(ENTRY_TEXT))
 
